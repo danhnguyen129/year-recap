@@ -2,7 +2,7 @@
 
 One person can want several versions. Keep one ledger and write a separate storyboard for each, because the audience changes what may be shown as well as how it looks.
 
-## showcase: "look what I built"
+## showcase: "here is what this year looked like"
 Dark, terminal opening, camera pushes, blurred cuts, a beat. For colleagues, demo days, portfolios.
 - Open with `terminal` (a question, then the tools answering), then `activity`, two or three chapters, one `impact`, `outro`.
 - Confident and dry. Let the numbers do the bragging.

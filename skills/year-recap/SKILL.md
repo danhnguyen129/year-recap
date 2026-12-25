@@ -1,15 +1,15 @@
 ---
-name: brag-reel
+name: year-recap
 description: >
-  Turn a person's real work over a period into a polished, animated video with music:
-  a flashy showcase, a serious performance-review opener, or a fun vertical clip for
-  Facebook, Reels or TikTok. Gathers evidence from GitHub, Jira, Slack, Calendar, Drive,
-  Sheets, CRM, BigQuery and other connected MCP tools, agrees the contributions with the
-  user, then renders an MP4. Works for any role: dev, sales, PM, data, design, marketing,
-  support, manager. Use whenever someone wants a year in review, "wrapped"-style recap,
-  brag video, self-review or appraisal video, "video khoe thành tích", "tổng kết cuối năm",
-  or wants to visualize what they shipped, sold or achieved, even if they never say "skill"
-  or name a data source.
+  Look back on a person's year and turn it into a polished, animated recap video with music:
+  a cinematic recap, a calm opener for a year-end performance review, or a fun vertical clip
+  for Facebook, Reels or TikTok. Gathers what they actually did from GitHub, Jira, Notion,
+  Slack, Calendar, Excel, Drive, CRM and other connected tools, agrees the highlights with
+  them, then renders an MP4. Works for any role: dev, sales, PM, data, design, marketing,
+  support, manager. Use whenever someone wants a year in review, a year-end or quarterly
+  recap, a "wrapped"-style video, a self-review or appraisal video, "video tổng kết năm",
+  "nhìn lại một năm", "recap cuối năm", or wants to visualize what they worked on, even if
+  they never say "skill" or name a data source.
 version: "0.2"
 status: draft
 owner: "@danhnguyen129"
@@ -18,7 +18,7 @@ group: Productivity
 created: "2026-12-25"
 ---
 
-# Brag reel
+# Year recap
 
 The video is the easy half. The hard half is choosing contributions that are true, that matter to the audience, and that the person can defend when someone asks "where does that number come from?". So the work runs in this order: **brief, evidence, agreement, storyboard, video**. The template enforces it: a storyboard cannot show a number or an achievement that is not in the evidence ledger, and the final render stays locked until the user has agreed.
 

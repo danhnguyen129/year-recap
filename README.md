@@ -1,6 +1,6 @@
-# brag-reel
+# year-recap
 
-An agent skill that turns a person's real work over a period into an animated video with music.
+An agent skill that looks back on your year and turns it into an animated recap video with music.
 
 | Style | For | Format |
 |---|---|---|
@@ -13,7 +13,7 @@ It works for any role, in English and Vietnamese. Evidence comes from GitHub, Ji
 ## Install
 
 ```bash
-npx skills add danhnguyen129/brag-reel --skill brag-reel
+npx skills add danhnguyen129/year-recap --skill year-recap
 ```
 
 Then ask your agent, for example: "Make a year in review video for my performance review. I'm in sales."
