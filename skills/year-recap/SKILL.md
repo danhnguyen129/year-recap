@@ -10,7 +10,7 @@ description: >
   recap, a "wrapped"-style video, a self-review or appraisal video, "video tổng kết năm",
   "nhìn lại một năm", "recap cuối năm", or wants to visualize what they worked on, even if
   they never say "skill" or name a data source.
-version: "0.2"
+version: "0.3"
 status: draft
 owner: "@danhnguyen129"
 author: "danhnguyen129"
@@ -95,23 +95,23 @@ Ask them to cut, correct and add. People forget their best work, so prompt for i
 Write `storyboard.json`. Start from the closest file in `examples/` and read `references/storyboard.md` for scene types, fields and limits. One idea per scene, strongest contribution early, and at least one scene about an outcome rather than a count.
 
 ```bash
-npm run -s build && npm run -s audio && npm run -s stills
+npm run -s build && npm run -s check && npm run -s stills
 ```
 
 `build` rejects unknown numbers, unsupported achievements, internal data for a public audience, and text that will not fit. Fix the cause. Do not get past it by adding an unsourced entry to the ledger. It also lists numbers typed by hand in free text: replace each with `{metric.id}`, or have the user confirm it.
 
 ## 5. Look, then render
 
-Open `out/sheet.png` and actually look: clipped or overlapping text, a wrong label, a scene that says nothing, a claim that reads stronger than its evidence, a headline its own chart contradicts. Fix, and repeat until it is clean. Then:
+`check` finds text that overlaps, is too small, leaves too soon or sits under TikTok's buttons. Fix its errors and weigh its warnings; a warning about `setTimeout` comes from React and is harmless. Then open the contact sheets in `out/stills/` and actually look: clipped or overlapping text, a wrong label, a scene that says nothing, a claim that reads stronger than its evidence, a headline its own chart contradicts. Fix, and repeat until it is clean. Then:
 
 ```bash
 npm run -s final
 ```
 
-This takes several minutes, so run it in the background. Check the result with `ffprobe` (duration, frame count, `bt709`, an audio stream) and view a few frames from the MP4 itself. If anything fails, see `references/troubleshooting.md`.
+This usually takes one to three minutes. Check the result with `ffprobe` (duration, frame count, `bt709`, an audio stream) and view a few frames from the MP4 itself. If anything fails, see `references/troubleshooting.md`.
 
 ## 6. Hand over
 
 Give the full path, then only what the user needs to know: the headline numbers and how they were counted, anything a sharp reviewer might challenge, and what to check before sharing. You cannot hear the music, so ask them to listen. For a review, offer a one-page list of every claim with its link, because the first question after the video will be "show me".
 
-Remotion is free for individuals and companies of up to three people. Larger companies need a licence for company use, so mention it when the video is made for work.
+The film is rendered with HyperFrames (Apache 2.0), free for personal and company use. The template turns its usage reporting off, because these videos are about someone's work: leave it off unless the user asks.

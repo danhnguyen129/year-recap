@@ -1,7 +1,12 @@
 node_modules
 out
 .DS_Store
-ledger
-storyboard.json
+.hyperframes
+# made by npm run build
+index.html
+assets
 src/video.json
 public/soundtrack.wav
+# your data
+ledger
+storyboard.json

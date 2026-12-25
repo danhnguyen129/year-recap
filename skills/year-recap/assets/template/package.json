@@ -4,28 +4,27 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.js",
-    "audio": "node scripts/audio.js",
+    "build": "node scripts/build.js && node scripts/audio.js && node scripts/compose.js",
     "stills": "node scripts/render.js stills",
+    "check": "node scripts/render.js check",
+    "preview": "node scripts/render.js preview",
     "draft": "node scripts/render.js draft",
     "final": "node scripts/render.js final",
-    "studio": "remotion studio src/index.tsx",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@remotion/bundler": "4.0.551",
-    "@remotion/cli": "4.0.551",
-    "@remotion/google-fonts": "4.0.551",
-    "@remotion/media": "4.0.551",
-    "@remotion/paths": "4.0.551",
-    "@remotion/renderer": "4.0.551",
-    "@remotion/transitions": "4.0.551",
+    "@fontsource/baloo-2": "^5.0.0",
+    "@fontsource/be-vietnam-pro": "^5.0.0",
+    "@fontsource/geist": "^5.0.0",
+    "@fontsource/geist-mono": "^5.0.0",
+    "esbuild": "^0.28.0",
+    "gsap": "3.15.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "remotion": "4.0.551"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "typescript": "^5.0.0"
   }
 }

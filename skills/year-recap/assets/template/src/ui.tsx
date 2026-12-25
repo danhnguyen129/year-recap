@@ -1,7 +1,6 @@
 import type React from 'react';
 import {useContext} from 'react';
-import {AbsoluteFill, random, staticFile, useCurrentFrame} from 'remotion';
-import type {TransitionPresentationComponentProps} from '@remotion/transitions';
+import {AbsoluteFill, random, staticFile, useCurrentFrame} from './engine';
 import {video} from './video';
 import {SceneIndex, T, line, num, pop, rise, useBg, useBox} from './theme';
 import {frames} from './timing';
@@ -21,7 +20,8 @@ export const Backdrop: React.FC = () => {
 };
 
 /** showcase: push through with blur. review: plain dissolve. social: the next colour slides up. */
-export const Cut: React.FC<TransitionPresentationComponentProps<{i: number}>> = ({children, presentationDirection, presentationProgress: p, passedProps: {i}}) => {
+type CutProps = {children: React.ReactNode; presentationDirection: 'entering' | 'exiting'; presentationProgress: number; passedProps: {i: number}};
+export const Cut: React.FC<CutProps> = ({children, presentationDirection, presentationProgress: p, passedProps: {i}}) => {
   const out = presentationDirection === 'exiting';
   if (video.style === 'social') {
     // Whip, punch-in, slide: a different entrance each time, over within a quarter second.
@@ -43,8 +43,8 @@ const Frame: React.FC<{deep?: boolean}> = ({deep}) => {
   const f = useCurrentFrame(), i = useContext(SceneIndex), {pad} = useBox(), ink = deep ? '#B9C7E2' : T.dim;
   return (
     <>
-      <div style={{position: 'absolute', left: pad.x, right: pad.x, top: 52, fontSize: 27, color: ink}}>{video.name}</div>
-      <div style={{position: 'absolute', left: pad.x, right: pad.x, bottom: 48, display: 'flex', gap: 10}}>
+      <div style={{position: 'absolute', left: pad.left, right: pad.right, top: 52, fontSize: 28, color: ink}}>{video.name}</div>
+      <div style={{position: 'absolute', left: pad.left, right: pad.right, bottom: 48, display: 'flex', gap: 10}}>
         {video.scenes.map((s, k) => <div key={k} style={{flex: s.seconds, height: 6, borderRadius: 3, backgroundColor: deep ? 'rgba(255,255,255,0.18)' : T.line}}><div style={{height: 6, borderRadius: 3, width: `${100 * (k < i ? 1 : k > i ? 0 : line(f, 0, frames(s)))}%`, backgroundColor: deep ? '#8FB4F5' : T.accent}} /></div>)}
       </div>
     </>
@@ -54,7 +54,7 @@ const Frame: React.FC<{deep?: boolean}> = ({deep}) => {
 /** Full scene surface. Social paints its own colour; the other styles sit on the shared backdrop. */
 export const Page: React.FC<{deep?: boolean; style?: React.CSSProperties; children: React.ReactNode}> = ({deep, style, children}) => {
   const {pad} = useBox(), bg = useBg();
-  return <AbsoluteFill style={{fontFamily: T.sans, color: T.ink, backgroundColor: deep ? '#0F1F3D' : T.card ? bg : undefined, padding: `${pad.top}px ${pad.x}px ${pad.bottom}px`, ...(deep ? {color: '#FFFFFF'} : null), ...style}}>{children}{video.style === 'review' ? <Frame deep={deep} /> : null}</AbsoluteFill>;
+  return <AbsoluteFill style={{fontFamily: T.sans, color: T.ink, backgroundColor: deep ? '#0F1F3D' : T.card ? bg : undefined, padding: `${pad.top}px ${pad.right}px ${pad.bottom}px ${pad.left}px`, ...(deep ? {color: '#FFFFFF'} : null), ...style}}>{children}{video.style === 'review' ? <Frame deep={deep} /> : null}</AbsoluteFill>;
 };
 
 export const Dot: React.FC<{series: number}> = ({series}) => <div style={{width: 20, height: 20, borderRadius: 6, flexShrink: 0, backgroundColor: T.series[series]}} />;
@@ -97,7 +97,7 @@ export const Window: React.FC<{title: string; style?: React.CSSProperties; child
   <div style={{backgroundColor: T.panel, border: `1px solid ${T.line}`, borderRadius: 22, boxShadow: T.glow ? '0 60px 140px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06)' : undefined, overflow: 'hidden', fontFamily: T.mono, color: T.ink, ...style}}>
     <div style={{height: 60, display: 'flex', alignItems: 'center', padding: '0 26px', gap: 11, borderBottom: `1px solid ${T.line}`}}>
       {[0, 1, 2].map((i) => <div key={i} style={{width: 14, height: 14, borderRadius: 7, backgroundColor: T.dim, opacity: 0.5}} />)}
-      <div style={{flex: 1, textAlign: 'center', fontSize: 23, color: T.dim, marginRight: 64}}>{title}</div>
+      <div style={{flex: 1, textAlign: 'center', fontSize: 28, color: T.dim, marginRight: 64}}>{title}</div>
     </div>
     {children}
   </div>

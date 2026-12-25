@@ -1,5 +1,5 @@
 import type React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {useCurrentFrame} from './engine';
 import {video} from './video';
 import {T, date, glide, num, rise, useBox} from './theme';
 import {cues} from './timing';
@@ -80,15 +80,15 @@ export const TrendScene: React.FC<{s: {seconds: number; headline: string; trend:
       <Head>{s.headline}</Head>
       <svg width={w} height={H} style={{overflow: 'visible'}} fontFamily={T.sans}>
         <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={T.series[0]} stopOpacity={0.22} /><stop offset="1" stopColor={T.series[0]} stopOpacity={0} /></linearGradient><clipPath id="draw"><rect x={0} y={-60} width={L + (w - L - R) * p + 1} height={H + 60} /></clipPath></defs>
-        {Array.from({length: Math.floor(max / tick) + 1}, (_, i) => i * tick).map((v) => <g key={v} opacity={rise(f, 20)}><line x1={L} x2={w - R} y1={Y(v)} y2={Y(v)} stroke={T.line} strokeWidth={2} /><text x={L - 18} y={Y(v) + 9} textAnchor="end" fill={T.dim} fontSize={26}>{num(v, tick < 1 ? 1 : 0)}</text></g>)}
-        {t.points.map(([m], i) => (i % (wide ? 1 : 2) ? null : <text key={m} x={X(i)} y={H - 14} textAnchor="middle" fill={T.dim} fontSize={26} opacity={rise(f, 20 + i * 2)}>{VI ? `T${Number(m.slice(5, 7))}` : date(Date.parse(`${m}-01`), {month: 'short'})}</text>))}
+        {Array.from({length: Math.floor(max / tick) + 1}, (_, i) => i * tick).map((v) => <g key={v} opacity={rise(f, 20)}><line x1={L} x2={w - R} y1={Y(v)} y2={Y(v)} stroke={T.line} strokeWidth={2} /><text x={L - 18} y={Y(v) + 9} textAnchor="end" fill={T.dim} fontSize={28}>{num(v, tick < 1 ? 1 : 0)}</text></g>)}
+        {t.points.map(([m], i) => (i % (wide ? 1 : 2) ? null : <text key={m} x={X(i)} y={H - 14} textAnchor="middle" fill={T.dim} fontSize={28} opacity={rise(f, 20 + i * 2)}>{VI ? `T${Number(m.slice(5, 7))}` : date(Date.parse(`${m}-01`), {month: 'short'})}</text>))}
         {t.target ? <g opacity={rise(f, 28)}><path d={curve(t.target.map((q, i) => [X(i), Y(q[1])]))} fill="none" stroke={T.dim} strokeWidth={3} /></g> : null}
         <g clipPath="url(#draw)"><path d={`${d}V${H - B}H${L}Z`} fill="url(#area)" /><path d={d} fill="none" stroke={T.series[0]} strokeWidth={6} strokeLinejoin="round" /></g>
         {(s.notes ?? []).map((q) => { const i = t.points.findIndex((x) => x[0] === q.at), [x, y] = pts[Math.max(0, i)], a = rise(f, 34 + 150 * (i / (n - 1)) + 8); return <g key={q.at} opacity={a}><line x1={x} x2={x} y1={y - 16} y2={y - 62} stroke={T.ink} strokeWidth={2} /><circle cx={x} cy={y} r={10} fill={T.series[0]} stroke="#fff" strokeWidth={4} /><text x={x} y={y - 78} textAnchor={i < 2 ? 'start' : 'middle'} fill={T.ink} fontSize={30} fontWeight={600} stroke="#fff" strokeWidth={10} paintOrder="stroke">{q.text}</text></g>; })}
         <g opacity={rise(f, 180)}>
           <circle cx={X(n - 1)} cy={Y(end)} r={12} fill={T.series[0]} stroke="#fff" strokeWidth={4} />
           <text x={X(n - 1) + 28} y={Y(end) + 6 - shift * dir} fill={T.ink} fontSize={46} fontWeight={600}>{fmt(end)}</text>
-          <text x={X(n - 1) + 28} y={Y(end) + 38 - shift * dir} fill={T.mid} fontSize={26}>{VI ? 'thực tế' : 'actual'}</text>
+          <text x={X(n - 1) + 28} y={Y(end) + 38 - shift * dir} fill={T.mid} fontSize={28}>{VI ? 'thực tế' : 'actual'}</text>
           {lastT === undefined ? null : <text x={X(n - 1) + 28} y={Y(lastT) + 10 + shift * dir} fill={T.mid} fontSize={30}>{fmt(lastT)} {VI ? 'mục tiêu' : 'goal'}</text>}
         </g>
       </svg>

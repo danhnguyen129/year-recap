@@ -56,4 +56,4 @@ A trend lives in the ledger: `"trends": {"id": {"label", "suffix", "decimals", "
 
 **Pacing.** Six to eight seconds for a scene with items, four to six for one number. Hold the last item for at least a second and a half.
 
-If no scene type fits, add a component to `src/scenes.tsx`. Take all timing from `cues()` so the sound follows, and all colour from the theme.
+If no scene type fits, add a component to `src/scenes.tsx`. Take all timing from `cues()` so the sound follows, all colour from the theme, and draw from `useCurrentFrame()` alone: each frame is rendered on its own, so timers, CSS transitions and real randomness will not work.

@@ -18,7 +18,7 @@ White and navy, one blue, calm dissolves, quiet music with no drums, a progress 
 - Set `name` in the storyboard to the person, role and period. It appears on every scene.
 
 ## social: "a fun recap"
-TikTok-native: huge outlined words landing one by one, stickers, rotating sunbursts, everything bouncing on the beat, a different whip or punch at each cut. Vertical, with space left for app buttons and captions.
+TikTok-native: huge outlined words landing one by one, stickers, rotating sunbursts, everything bouncing on the beat, a different whip or punch at each cut. Vertical. Text stays inside the area TikTok, Reels and Shorts all leave clear, which is why it sits a little left of centre.
 - **The arc:** doubt, proof, joke, reward, question. `hook` ("Năm nay thấy mình chẳng làm được gì" then "Ủa khoan..."), `receipts` (month cards slammed down, one per beat or so), one joke scene (`bill` or `aura`), `card` (a collectible identity people want to screenshot), `cta` (a question that invites comments). See `examples/social-fun.json`.
 - The first word lands within the first second. No title card, no logo, no greeting.
 - 20 to 35 seconds. Cut any scene that does not get a smile or a "wait, what?".

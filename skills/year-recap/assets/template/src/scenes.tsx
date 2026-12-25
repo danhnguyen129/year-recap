@@ -1,6 +1,6 @@
 import type React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {evolvePath} from '@remotion/paths';
+import {AbsoluteFill, useCurrentFrame} from './engine';
+import {evolvePath} from './engine';
 import {video} from './video';
 import {T, date, glide, line, num, pop, rise, useBox} from './theme';
 import {cues, frames, terminalCues} from './timing';
@@ -83,31 +83,31 @@ const Activity: React.FC<{s: Base & {label: string; days: [string, number[]][]; 
   const tot = cells.map((c) => c.reduce((a, b) => a + b, 0)), max = Math.max(...tot), P = Math.min(wide ? 44 : 60, (w - names) / weeks), G = P * 0.82, off = w - weeks * P;
   const level = (v: number) => (v === 0 ? 0 : Math.min(4, 1 + Math.floor((Math.sqrt(v) / Math.sqrt(max)) * 3.99)));
   const week = Array.from({length: weeks}, (_, k) => Array.from({length: n}, (_, r) => cells.slice(k * 7, k * 7 + 7).reduce((a, c) => a + c[r], 0))), wMax = Math.max(...week.flat());
-  const sweep = frames(s) - 150, head = line(f, 40, sweep) * (days + 10), at = Math.min(days - 1, Math.floor(head)), pos = Math.min(weeks, head / 7);
+  const sweep = frames(s) - 200, head = line(f, 40, sweep) * (days + 10), at = Math.min(days - 1, Math.floor(head)), pos = Math.min(weeks, head / 7);
   const count = head === 0 ? 0 : tot.slice(0, at + 1).reduce((a, b) => a + b, 0), peak = tot.indexOf(max), dm = (i: number) => date(t0 + i * DAY, {day: 'numeric', month: 'long'});
   const months: {x: number; label: string}[] = [];
   for (let d = new Date(t0); d.getTime() <= t0 + (days - 1) * DAY; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) months.push({x: Math.max(0, Math.floor((d.getTime() - t0) / DAY / 7)), label: VI ? `T${d.getUTCMonth() + 1}` : date(d.getTime(), {month: 'short'})});
   const shown = months.filter((m, i) => i === 0 ? (months[1]?.x ?? 9) * P > 60 : true).filter((_, i) => wide || i % 2 === 0);
-  const ROW = wide ? 100 : 130, by = 7 * P + 80, bh = wide ? 70 : 74, H = by + n * ROW + 40;
+  const ROW = wide ? 100 : 118, by = 7 * P + 80, bh = wide ? 70 : 74, H = by + n * ROW + 40;
   const chart = (
     <svg width={w} height={H} style={{display: 'block', overflow: 'visible'}} fontFamily={T.sans}>
       {tot.map((v, i) => {
         const lit = head > i, k = lit ? Math.max(0, 1 - (head - i) / 9) : 0, g = G + (v ? k * P * 0.22 : 0);
         return <rect key={i} x={off + Math.floor(i / 7) * P + G / 2 - g / 2} y={(i % 7) * P + G / 2 - g / 2} width={g} height={g} rx={P * 0.19} opacity={rise(f, 6 + Math.floor(i / 7) * 0.7, 24)} fill={T.ramp[lit ? level(v) : 0]} />;
       })}
-      {shown.map((m) => <text key={m.x} x={off + m.x * P} y={7 * P + 32} fill={T.dim} fontSize={26} opacity={rise(f, 20)}>{m.label}</text>)}
+      {shown.map((m) => <text key={m.x} x={off + m.x * P} y={7 * P + 32} fill={T.dim} fontSize={28} opacity={rise(f, 20)}>{m.label}</text>)}
       {video.series.map((x, r) => {
         const base = by + r * ROW + bh;
         return (
           <g key={x.id} opacity={rise(f, 26 + r * 6)}>
             <rect x={0} y={wide ? base - 38 : base - bh - 18} width={18} height={18} rx={5} fill={T.series[r]} />
-            <text x={30} y={wide ? base - 21 : base - bh - 1} fill={T.ink} fontSize={26} fontFamily={T.mono}>{x.label}</text>
+            <text x={30} y={wide ? base - 21 : base - bh - 1} fill={T.ink} fontSize={28} fontFamily={T.mono}>{x.label}</text>
             <line x1={off} x2={w} y1={base} y2={base} stroke={T.line} strokeWidth={2} />
             {week.map((v, i) => { const h = (v[r] / wMax) * (wide ? bh : bh - 16) * line(pos, i, 1.4), bw = P * 0.62, q = Math.min(4, h); return h > 0.5 ? <path key={i} d={`M${off + i * P + P * 0.1} ${base}v${-(h - q)}q0 ${-q} ${q} ${-q}h${bw - 2 * q}q${q} 0 ${q} ${q}v${h - q}z`} fill={T.series[r]} /> : null; })}
           </g>
         );
       })}
-      <text x={wide ? off : 0} y={H - 4} fill={T.dim} fontSize={26} opacity={rise(f, 50)}>{s.note ?? (VI ? 'Ô: theo ngày. Cột: theo tuần, cùng một thang đo' : 'Squares: per day. Bars: per week, same scale')}</text>
+      <text x={wide ? off : 0} y={H - 4} fill={T.dim} fontSize={28} opacity={rise(f, 50)}>{s.note ?? (VI ? 'Ô: theo ngày. Cột: theo tuần, cùng một thang đo' : 'Squares: per day. Bars: per week, same scale')}</text>
       <line x1={off + pos * P} x2={off + pos * P} y1={-12} y2={by + (n - 1) * ROW + bh} stroke={T.ink} strokeWidth={2} opacity={0.6 * rise(f, 30) * (1 - rise(f, 40 + sweep - 4))} />
     </svg>
   );
@@ -143,7 +143,7 @@ const Timeline: React.FC<{s: Base & {items: Item[]}}> = ({s}) => {
               <circle cx={bx} cy={y} r={32 * q} fill={color} opacity={0.35 * (1 - q)} /><circle cx={bx} cy={y} r={Math.max(0, 11 * k)} fill={color} />
               <g opacity={q} transform={`translate(${(1 - k) * 30} 0)`}>
                 <text x={bx + 44} y={it.meta ? y + 2 : y + 14} fill={T.ink} fontSize={40} fontWeight={500}>{it.title}</text>
-                <text x={bx + 44} y={y + 40} fill={T.mid} fontSize={27}>{it.meta}</text>
+                <text x={bx + 44} y={y + 40} fill={T.mid} fontSize={28}>{it.meta}</text>
               </g>
             </g>
           );
