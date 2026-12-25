@@ -20,7 +20,7 @@ First settle identity: the same person can have a different handle, email or dis
 
 ## Rules that hold for every source
 - Read only. Collecting evidence must not post, edit, react or send invitations.
-- Collect the narrowest slice that answers the question, for this person only.
+- Collect the narrowest slice that answers the question, for this person only: ids, dates and amounts first, full text only for items the user picks.
 - Keep the ledger on the user's machine. It is git-ignored because it holds internal titles.
 - Quote people only with consent, recorded as `"consent": "who agreed, when"` on the ledger item. The build requires it.
 - When two sources disagree, show the user both. Do not pick the bigger one.

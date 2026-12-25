@@ -16,6 +16,8 @@ if (!user || !from || !to || !names.length) { console.error('Need --user --repos
 const gh = async (...a) => (await run('gh', a, {maxBuffer: 1 << 28})).stdout;
 const lines = (s) => s.trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const local = (iso) => new Date(Date.parse(iso) + tz * 3600e3).toISOString().slice(0, 10);
+// Titles are text from elsewhere: drop control and invisible characters, which can hide instructions, and cap the length.
+const clean = (s) => s.normalize('NFC').replace(/[\p{Cc}\p{Cf}]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
 const inRange = (iso) => iso && local(iso) >= from && local(iso) <= to;
 
 const repos = await Promise.all(names.map(async (full) => {
@@ -59,7 +61,7 @@ for (const r of repos) {
   add(`github.${r.id}.merged_prs`, r.prs.length, 'merged PRs', vis(r), src);
   add(`github.${r.id}.reviewed_prs`, r.reviewed, 'PRs reviewed', vis(r), src + ' (PRs created in the period)');
   for (const c of r.kept) { const d = (activity[local(c.d)] ??= {}); d[r.id] = (d[r.id] ?? 0) + 1; }
-  for (const p of r.prs) items.push({id: `github.${r.id}#${p.number}`, title: p.title, date: local(p.mergedAt), url: p.url, series: r.id, visibility: vis(r)});
+  for (const p of r.prs) items.push({id: `github.${r.id}#${p.number}`, title: clean(p.title), date: local(p.mergedAt), url: p.url, series: r.id, visibility: vis(r)});
 }
 const sum = (f) => repos.reduce((a, r) => a + f(r), 0), src = `${repos.length} GitHub repos, ${from} to ${to}`;
 add('github.commits', sum((r) => r.kept.length), 'commits', all, src);
