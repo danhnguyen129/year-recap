@@ -1,0 +1,31 @@
+{
+  "name": "brag-reel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "audio": "node scripts/audio.js",
+    "stills": "node scripts/render.js stills",
+    "draft": "node scripts/render.js draft",
+    "final": "node scripts/render.js final",
+    "studio": "remotion studio src/index.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "@remotion/paths": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.0.0"
+  }
+}

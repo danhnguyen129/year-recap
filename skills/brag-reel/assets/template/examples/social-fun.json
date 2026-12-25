@@ -1,0 +1,11 @@
+{
+  "style": "social", "format": "9:16", "lang": "vi", "audience": "public", "handle": "@ten-cua-ban", "confirmed": true, "series": [],
+  "scenes": [
+    {"type": "hook", "seconds": 6, "lines": [{"text": "Năm nay thấy mình *chẳng* làm được gì", "emoji": "🫠"}, {"text": "Ủa khoan...", "emoji": "👀"}]},
+    {"type": "receipts", "seconds": 6, "items": [{"ref": "t1", "emoji": "🧨"}, {"ref": "t2", "emoji": "🙅"}, {"ref": "t3", "emoji": "🚀"}, {"ref": "t4", "emoji": "🐣"}, {"ref": "t5", "emoji": "🦸"}, {"ref": "t6", "emoji": "🎤"}]},
+    {"type": "bill", "seconds": 6, "headline": "HOÁ ĐƠN 2026", "items": ["coffee", "meetings", "urgent", "lunch"], "total": "1 cái lưng đau", "foot": "Miễn đổi trả, hẹn gặp lại 2027"},
+    {"type": "aura", "seconds": 6, "headline": "Farm aura công sở", "items": [{"text": "Fix bug trước khi sếp biết", "points": 1000}, {"text": "Reply All cả công ty", "points": -5000}, {"text": "Họp mà không ai hỏi gì", "points": 3000}, {"text": "Về đúng giờ", "points": 9999}]},
+    {"type": "card", "seconds": 6, "kicker": "Bạn mở được thẻ", "headline": "Chiến thần họp hành", "emoji": "🧙", "rarity": "SIÊU HIẾM", "stats": ["meetings", {"metric": "couldbe", "label": "nên là email"}, {"metric": "coffee", "label": "ly cà phê"}]},
+    {"type": "cta", "seconds": 4, "headline": "Còn bạn thẻ gì?", "emoji": "🃏"}
+  ]
+}

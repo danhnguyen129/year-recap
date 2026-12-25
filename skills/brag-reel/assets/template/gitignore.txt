@@ -1,0 +1,7 @@
+node_modules
+out
+.DS_Store
+ledger
+storyboard.json
+src/video.json
+public/soundtrack.wav

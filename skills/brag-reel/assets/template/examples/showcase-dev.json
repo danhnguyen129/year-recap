@@ -1,0 +1,12 @@
+{
+  "style": "showcase", "format": "16:9", "lang": "en", "audience": "team", "handle": "@your-handle", "confirmed": true,
+  "scenes": [
+    {"type": "terminal", "seconds": 8, "prompt": "what did I ship in 2026?", "busy": "Reading git history…",
+      "steps": [{"cmd": "git log checkout-api search-web design-kit", "out": [{"metric": "raw"}, " commits"]}, {"cmd": "drop what shouldn't count", "out": [{"metric": "dropped"}, " merge commits"]}],
+      "answer": {"metric": "commits", "text": "commits. All yours."}},
+    {"type": "activity", "seconds": 8, "metric": "commits"},
+    {"type": "timeline", "seconds": 8, "series": "a", "headline": "Four launches that mattered", "stats": ["a.commits"], "items": [{"ref": "i1"}, {"ref": "i2"}, {"ref": "i3"}, {"ref": "i4"}]},
+    {"type": "impact", "seconds": 6, "headline": "Checkout got faster", "metric": "p95", "before": "p95_before", "note": "Measured at p95 on the same endpoint, January against November."},
+    {"type": "outro", "seconds": 6, "stats": ["commits", "prs", "reviews"]}
+  ]
+}

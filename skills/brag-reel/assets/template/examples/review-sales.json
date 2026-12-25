@@ -1,0 +1,13 @@
+{
+  "style": "review", "format": "16:9", "lang": "vi", "audience": "team", "name": "Tên của bạn, Kinh doanh, năm 2026", "confirmed": true, "series": [],
+  "scenes": [
+    {"type": "title", "seconds": 6, "headline": "Nhìn lại năm 2026", "subtitle": "Tóm tắt trước buổi đánh giá cuối năm", "trend": "revenue", "stats": ["revenue", "deals", "win"]},
+    {"type": "goals", "seconds": 8, "headline": "Đạt ba trong bốn mục tiêu đầu năm", "items": [{"metric": "revenue", "target": "revenue_goal"}, {"metric": "deals", "target": "deals_goal"}, {"metric": "win", "target": "win_goal"}, {"metric": "cycle", "target": "cycle_goal", "lower": true}]},
+    {"type": "trend", "seconds": 8, "headline": "Vượt tiến độ từ tháng 9 đến cuối năm", "trend": "revenue", "notes": [{"at": "2026-06", "text": "Hợp đồng lớn nhất"}, {"at": "2026-09", "text": "Kịch bản tư vấn chung"}], "note": "Doanh thu ký mới luỹ kế, tỷ đồng. Đường xám là mục tiêu chia đều theo tháng."},
+    {"type": "compare", "seconds": 8, "headline": "Chọn khách kỹ hơn nên thắng nhiều hơn", "metric": "win", "before": "win_before", "beforeLabel": "Năm 2025", "afterLabel": "Năm 2026", "note": "Cả hai năm tính cùng một cách: hợp đồng ký trên tổng cơ hội đã báo giá."},
+    {"type": "timeline", "seconds": 8, "headline": "Những việc tạo ra kết quả", "items": [{"ref": "s1", "meta": "Tháng 2, cùng đội Marketing"}, {"ref": "s2", "meta": "Tháng 6"}, {"ref": "s3", "meta": "Từ tháng 8"}, {"ref": "s4", "meta": "Tháng 9, cả đội đang dùng"}]},
+    {"type": "quote", "seconds": 6, "ref": "fb"},
+    {"type": "lesson", "seconds": 8, "headline": "Điều chưa tốt và đã sửa", "items": [{"was": "Báo giá chậm làm mất hai khách lớn", "now": "Có mẫu báo giá, gửi trong ngày"}, {"was": "Chu kỳ bán vẫn dài hơn mục tiêu", "now": "Gặp người quyết định ngay từ đầu"}]},
+    {"type": "checklist", "seconds": 8, "headline": "Mục tiêu 2027", "items": [{"plan": true, "title": "Giữ chân nhóm khách lớn"}, {"plan": true, "title": "Mở thêm một khu vực"}, {"plan": true, "title": "Rút chu kỳ bán về đúng mục tiêu"}]}
+  ]
+}
