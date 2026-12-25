@@ -11,7 +11,7 @@ fs.mkdirSync('out', {recursive: true});
 let status = 0;
 if (mode === 'stills') {
   const begin = starts(v.scenes), picked = rest.map(Number).filter(Number.isFinite), last = v.scenes.length - 1;
-  const at = picked.length ? picked : v.scenes.flatMap((s, i) => { const mid = s.type === 'terminal' ? terminalCues(s).log[1] ?? 150 : s.type === 'hook' ? hookCues(s)[0].end - 4 : (cues(s)[1] ?? 60) + 14; return [begin[i] + mid, begin[i] + frames(s) - (i === last ? 45 : 6)]; }).map((f) => +(f / FPS).toFixed(3));
+  const at = picked.length ? picked : v.scenes.flatMap((s, i) => { const mid = s.type === 'terminal' ? terminalCues(s).log[1] ?? 150 : s.type === 'hook' ? hookCues(s)[0].end - 4 : (cues(s)[1] ?? 60) + 14; return [begin[i] + mid, begin[i] + frames(s) - (i === last ? 45 : 6)].map((f) => +(f / FPS).toFixed(3)); });
   status = hf('snapshot', '.', '--at', [...new Set(at)].join(','), '--no-end', '--output', 'out/stills');
 } else if (mode === 'check') status = hf('check', '.');
 else if (mode === 'preview') status = hf('preview', '.');
