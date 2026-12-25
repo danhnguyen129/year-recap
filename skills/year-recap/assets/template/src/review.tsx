@@ -41,7 +41,7 @@ export const Goals: React.FC<{s: {seconds: number; type: string; headline: strin
       <Head>{s.headline}</Head>
       <div style={{display: 'grid', gridTemplateColumns: wide ? '1fr 1fr' : '1fr', gap: 30}}>
         {s.items.map((g, i) => {
-          const p = rise(f, at[i], 30), q = rise(f, at[i] + 10, 70), full = Math.max(g.actual.value, g.target.value) * 1.06;
+          const p = rise(f, at[i], 30), q = rise(f, at[i] + 10, 70), full = Math.max(g.actual.value, g.target.value) * 1.06, over = g.lower && !g.met;
           return (
             <div key={i} style={{opacity: p, translate: `0px ${(1 - p) * 36}px`, backgroundColor: T.panel, borderRadius: 24, padding: '34px 40px 36px'}}>
               <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 31, color: T.mid}}>
@@ -51,12 +51,15 @@ export const Goals: React.FC<{s: {seconds: number; type: string; headline: strin
                   {g.met ? (VI ? 'Đạt' : 'Met') : (VI ? 'Chưa đạt' : 'Not met')}
                 </span>
               </div>
-              <div style={{display: 'flex', alignItems: 'baseline', gap: 22, margin: '10px 0 24px'}}>
+              <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 22, margin: '10px 0 24px'}}>
                 <span style={{fontSize: 92, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.15, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{show(g.actual, q)}</span>
-                <span style={{fontSize: 30, color: T.mid, whiteSpace: 'nowrap'}}>{VI ? (g.lower ? 'mục tiêu tối đa' : 'mục tiêu') : (g.lower ? 'goal at most' : 'goal')} {show(g.target)}</span>
+                <span style={{fontSize: 30, color: T.mid, whiteSpace: 'nowrap'}}>{VI ? (g.lower ? 'tối đa' : 'mục tiêu') : (g.lower ? 'limit' : 'goal')} {show(g.target)}{over ? <span style={{color: T.ink, fontWeight: 600}}>{VI ? `, quá ${show({...g.actual, value: g.actual.value - g.target.value})}` : `, ${show({...g.actual, value: g.actual.value - g.target.value})} over`}</span> : null}</span>
               </div>
               <div style={{position: 'relative', height: 18, borderRadius: 5, backgroundColor: T.line}}>
-                <div style={{height: 18, borderRadius: 5, width: `${(g.actual.value / full) * 100 * q}%`, backgroundColor: T.series[0]}} />
+                {/* When less is better, passing the mark is a miss: the part beyond it changes colour so it never reads as a win. */}
+                <div style={{height: 18, borderRadius: 5, overflow: 'hidden', width: `${(g.actual.value / full) * 100 * q}%`, backgroundColor: over ? T.series[1] : T.series[0]}}>
+                  {over ? <div style={{height: 18, width: `${Math.min(100, (g.target.value / (g.actual.value * Math.max(q, 0.001))) * 100)}%`, backgroundColor: T.series[0]}} /> : null}
+                </div>
                 <div style={{position: 'absolute', left: `${(g.target.value / full) * 100}%`, top: -9, width: 5, height: 36, borderRadius: 2, backgroundColor: T.ink}} />
               </div>
             </div>
